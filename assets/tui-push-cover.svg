@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#e3efe9"/>
+
+  <!-- 背景装饰：两个错位的圆，暗示"同一版式，不同内容" -->
+  <circle cx="880" cy="360" r="230" fill="none" stroke="#a8c8b8" stroke-width="3"/>
+  <circle cx="880" cy="360" r="165" fill="none" stroke="#a8c8b8" stroke-width="3" stroke-dasharray="10 12"/>
+
+  <!-- 手机推送卡片的轮廓 -->
+  <rect x="700" y="188" width="270" height="344" rx="18" fill="#ffffff" stroke="#8fb8a5" stroke-width="3"/>
+
+  <!-- 卡片内的排版示意：标题条 + 图片块 + 文字行 -->
+  <rect x="736" y="228" width="140" height="16" rx="4" fill="#3b9172"/>
+  <rect x="736" y="258" width="198" height="96" rx="6" fill="#dcebe4" stroke="#a8c8b8" stroke-width="2"/>
+  <circle cx="780" cy="296" r="14" fill="#8fc0a8"/>
+  <path d="M762 340 L792 306 L816 328 L836 312 L858 340 Z" fill="#a8c8b8"/>
+  <rect x="736" y="374" width="198" height="9" rx="4.5" fill="#c9dcd3"/>
+  <rect x="736" y="394" width="168" height="9" rx="4.5" fill="#c9dcd3"/>
+  <rect x="736" y="414" width="186" height="9" rx="4.5" fill="#c9dcd3"/>
+  <rect x="736" y="446" width="96" height="26" rx="13" fill="#3b9172"/>
+  <rect x="754" y="455" width="60" height="8" rx="4" fill="#ffffff"/>
+
+  <!-- 左侧：两支笔，象征"改写" -->
+  <path d="M300 300 L392 208 L432 248 L340 340 Z" fill="#355d49"/>
+  <path d="M300 300 L340 340 L296 352 Z" fill="#df9064"/>
+  <path d="M392 208 L432 248 L452 228 L412 188 Z" fill="#df9064"/>
+
+  <!-- 文本标记：表示逐段替换 -->
+  <text x="150" y="520" font-family="Georgia,serif" font-style="italic" font-size="150" fill="#355d49">Aa</text>
+  <path d="M300 470 L560 470" stroke="#3b9172" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 512 L500 512" stroke="#a8c8b8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 554 L530 554" stroke="#a8c8b8" stroke-width="5" stroke-linecap="round"/>
+
+  <circle cx="1112" cy="644" r="26" fill="#df9064"/>
+  <text x="76" y="704" font-family="sans-serif" font-size="20" letter-spacing="5" fill="#6c8771">PAST LINK IN, NEW LAYOUT OUT</text>
+</svg>

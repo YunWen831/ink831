@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="给一个往期公众号链接，自动生成新一期的排版 HTML。">
+<title>推送排版生成器 · YunWen</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/home.css">
+<link rel="stylesheet" href="../../assets/portal.css">
+<style>
+  .tui-wrap{max-width:760px;margin:0 auto;padding:8px 18px 60px;}
+  .tui-head{text-align:center;margin:22px 0 26px;}
+  .tui-head h1{margin:0 0 6px;font-size:26px;letter-spacing:2px;}
+  .tui-head p{margin:0;color:var(--muted,#8c8c8c);font-size:13px;}
+
+  .tui-card{
+    background:#fff;border:1px solid var(--line,#e2e8e5);border-radius:10px;
+    padding:22px;margin-bottom:16px;
+  }
+  .tui-field{margin-bottom:20px;}
+  .tui-field:last-child{margin-bottom:0;}
+  .tui-field label{display:block;font-weight:600;margin-bottom:8px;font-size:14px;}
+  .tui-field .hint{color:#8c8c8c;font-size:12px;font-weight:400;margin-left:6px;}
+  .tui-field input[type=text],.tui-field textarea{
+    width:100%;padding:11px 13px;border:1px solid #e2e8e5;border-radius:7px;
+    font:14px/1.7 inherit;color:#3e3e3e;background:#fbfcfb;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .tui-field input:focus,.tui-field textarea:focus{
+    outline:none;border-color:#79bda1;
+    box-shadow:0 0 0 3px rgba(121,189,161,.16);background:#fff;
+  }
+  .tui-field textarea{resize:vertical;min-height:130px;}
+
+  .tui-go{
+    width:100%;padding:13px;border:none;border-radius:8px;
+    background:#3b9172;color:#fff;font-size:15px;font-weight:600;
+    letter-spacing:1px;cursor:pointer;transition:background .15s;
+  }
+  .tui-go:hover:not(:disabled){background:#327d61;}
+  .tui-go:disabled{background:#b9cdc4;cursor:not-allowed;}
+
+  .tui-prog{display:none;margin-top:18px;}
+  .tui-bar{height:6px;background:#e8efeb;border-radius:3px;overflow:hidden;}
+  .tui-bar i{display:block;height:100%;width:0;border-radius:3px;
+    background:linear-gradient(90deg,#79bda1,#3b9172);transition:width .4s ease;}
+  .tui-steps{display:flex;justify-content:space-between;margin-top:9px;
+    font-size:11px;color:#8c8c8c;}
+  .tui-msg{margin-top:10px;font-size:13px;color:#3b9172;text-align:center;}
+
+  .tui-result{display:none;}
+  .tui-result h2{font-size:17px;margin:0 0 14px;}
+  .tui-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#8c8c8c;
+    margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed #e2e8e5;}
+  .tui-meta b{color:#3e3e3e;font-weight:600;}
+  .tui-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .tui-actions a,.tui-actions button{
+    flex:1;min-width:130px;text-align:center;padding:11px;border-radius:7px;
+    font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;
+    border:1px solid #3b9172;background:#fff;color:#3b9172;transition:all .15s;
+  }
+  .tui-actions a.primary{background:#3b9172;color:#fff;}
+  .tui-actions a:hover,.tui-actions button:hover{opacity:.85;}
+
+  .tui-err{display:none;margin-top:14px;padding:12px 14px;border-radius:7px;
+    background:#fdf2f2;border:1px solid #f5c6c6;color:#b54040;font-size:13px;}
+  .tui-details{margin-top:16px;font-size:13px;}
+  .tui-details summary{cursor:pointer;color:#3b9172;font-weight:600;}
+  .tui-chg{max-height:320px;overflow:auto;margin-top:10px;}
+  .tui-chg div{padding:7px 0;border-bottom:1px dotted #e2e8e5;font-size:12px;line-height:1.6;}
+  .tui-chg s{color:#b98f8f;}
+  .tui-chg em{color:#3b9172;font-style:normal;}
+  .tui-tips{font-size:12px;color:#8c8c8c;line-height:1.9;margin-top:14px;
+    padding-top:14px;border-top:1px dashed #e2e8e5;}
+  .tui-tips b{color:#3e3e3e;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="page">
+  <header>
+    <a class="name" href="../../index.html">YunWen<span aria-hidden="true">.</span></a>
+    <a class="github" href="https://github.com/YunWen831" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <div class="tui-wrap">
+      <div class="catalog-heading">
+        <h1>推送排版</h1>
+        <a class="back-link" href="../index.html">← 返回工具</a>
+      </div>
+      <div class="tui-head">
+        <p>给一个往期链接，自动生成新一期的排版 HTML</p>
+      </div>
+
+      <div class="tui-card" id="form">
+        <div class="tui-field">
+          <label>往期文章链接 <span class="hint">公众号文章的完整地址</span></label>
+          <input type="text" id="url" placeholder="https://mp.weixin.qq.com/s/xxxxxxxx" autocomplete="off">
+        </div>
+        <div class="tui-field">
+          <label>本期要求 <span class="hint">大白话写清楚就行，不用讲格式</span></label>
+          <textarea id="req" placeholder="这期嘉宾是张三教授，化学学院的，做的是有机合成方向。
+主题叫「分子与光」，午餐会形式，第十二期。
+时间是12月5日周五12:00-13:30，地点在化院C区二楼花园小筑。
+报名用问卷二维码，现场语言是中文。"></textarea>
+        </div>
+        <button class="tui-go" id="go">开始生成</button>
+
+        <div class="tui-prog" id="prog">
+          <div class="tui-bar"><i id="bar"></i></div>
+          <div class="tui-steps">
+            <span>抓取</span><span>分析</span><span>图片</span><span>改写</span><span>通读</span><span>生成</span><span>校验</span>
+          </div>
+          <div class="tui-msg" id="msg">准备中…</div>
+        </div>
+
+        <div class="tui-err" id="err"></div>
+      </div>
+
+      <div class="tui-card tui-result" id="result">
+        <h2 id="rtitle">生成完成</h2>
+        <div class="tui-meta" id="rmeta"></div>
+        <div class="tui-actions">
+          <a class="primary" id="dl">下载 HTML</a>
+          <a id="pv" target="_blank" rel="noopener">查看预览</a>
+          <button id="again">再来一篇</button>
+        </div>
+        <div class="tui-tips">
+          <b>怎么用：</b><br>
+          1. 点「下载 HTML」，或打开预览页全选复制<br>
+          2. 秀米 →「更多」→「导入HTML代码」→ 粘贴 / 上传文件<br>
+          3. 在秀米里替换图片位、微调后发布<br>
+          <br>
+          <b>提示：</b>图片已转存到服务器图床，导入秀米时会被自动收进你的图库。
+        </div>
+        <details class="tui-details">
+          <summary>查看改了哪些内容</summary>
+          <div class="tui-chg" id="chg"></div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 YunWen</footer>
+</div>
+
+<script>
+/* 后端地址：正式环境指向腾讯云，本地预览时用同源 */
+const API_BASE = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+  ? ''
+  : 'https://82.157.83.81';
+
+const $ = id => document.getElementById(id);
+const STEPS = ['抓取往期文章','分析版面结构','转存图片素材','改写内容','通读检查','生成 HTML','校验'];
+
+let timer = null;
+let TOKEN = '';
+let code = new URLSearchParams(location.search).get('code') || '';
+
+function api(path) {
+  return API_BASE + path + (TOKEN ? (path.includes('?') ? '&' : '?') + 't=' + encodeURIComponent(TOKEN) : '');
+}
+
+/* 页面加载时用口令换令牌 */
+(async function init() {
+  if (code) {
+    try {
+      const r = await fetch(API_BASE + '/tui/api/token?code=' + encodeURIComponent(code));
+      const d = await r.json();
+      if (r.ok && d.required) {
+        TOKEN = d.token;
+        const u = new URL(location.href);
+        u.searchParams.delete('code');
+        u.searchParams.set('t', TOKEN);
+        history.replaceState(null, '', u.toString());
+      } else if (!r.ok) {
+        showErr('口令不正确');
+      }
+    } catch (e) { /* 后续请求会再报错 */ }
+  } else {
+    TOKEN = new URLSearchParams(location.search).get('t') || '';
+  }
+})();
+
+$('go').onclick = async () => {
+  const url = $('url').value.trim();
+  const req = $('req').value.trim();
+  $('err').style.display = 'none';
+
+  if (!url) return showErr('请填写往期文章链接');
+  if (!/^https?:\/\//.test(url)) return showErr('链接要以 http:// 或 https:// 开头');
+  if (req.length < 10) return showErr('本期要求太短了，多写几句');
+
+  $('go').disabled = true;
+  $('go').textContent = '正在生成…';
+  $('prog').style.display = 'block';
+  setProgress(1, '提交任务…');
+
+  try {
+    const r = await fetch(api('/tui/api/generate'), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({url, requirement: req})
+    });
+    const d = await r.json();
+    if (r.status === 403) throw new Error('没有访问权限，请使用带口令的链接进入');
+    if (!r.ok) throw new Error(d.error || '提交失败');
+    poll(d.job_id);
+  } catch (e) {
+    showErr(e.message);
+    reset();
+  }
+};
+
+function poll(jid) {
+  let fails = 0;
+  timer = setInterval(async () => {
+    try {
+      const r = await fetch(api('/tui/api/job/' + jid));
+      const d = await r.json();
+      if (r.status === 403) throw new Error('没有访问权限');
+      if (!r.ok) throw new Error(d.error || '查询失败');
+      fails = 0;
+
+      setProgress(d.step, STEPS[d.step - 1] || d.message);
+
+      if (d.status === 'done') {
+        clearInterval(timer);
+        showResult(d);
+        reset(true);
+      } else if (d.status === 'error') {
+        clearInterval(timer);
+        showErr(d.error || '生成失败');
+        reset();
+      }
+    } catch (e) {
+      if (++fails > 8) {
+        clearInterval(timer);
+        showErr('连接中断，请刷新页面查看结果');
+        reset();
+      }
+    }
+  }, 1500);
+}
+
+function setProgress(step, text) {
+  const pct = Math.max(4, Math.min(100, (step / 7) * 100));
+  $('bar').style.width = pct + '%';
+  $('msg').textContent = text || '';
+}
+
+function showResult(d) {
+  $('result').style.display = 'block';
+  $('rtitle').textContent = d.title || '生成完成';
+  $('dl').href = d.download_url;
+  $('dl').download = (d.title || '推送排版') + '.html';
+  $('pv').href = d.preview_url;
+
+  const s = d.stats || {};
+  $('rmeta').innerHTML = [
+    `可替换节点 <b>${s['可替换'] || 0}</b>`,
+    `已改写 <b>${s['已改写'] || 0}</b>`,
+    `通读修补 <b>${s['修补条数'] || 0}</b>`,
+    `转存图片 <b>${s['转存图片'] || 0}</b>`
+  ].join('');
+
+  const chg = (d.detail && d.detail.changes) || [];
+  $('chg').innerHTML = chg.length
+    ? chg.map(c => `<div><s>${esc(c.before)}</s><br><em>${esc(c.after)}</em></div>`).join('')
+    : '<div>没有内容变化</div>';
+
+  setTimeout(() => $('result').scrollIntoView({behavior:'smooth', block:'start'}), 120);
+}
+
+function reset(keepResult) {
+  $('go').disabled = false;
+  $('go').textContent = '开始生成';
+  if (!keepResult) $('prog').style.display = 'none';
+}
+
+function showErr(m) {
+  $('err').style.display = 'block';
+  $('err').textContent = m;
+}
+
+function esc(t) {
+  return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+$('again').onclick = () => {
+  $('result').style.display = 'none';
+  $('prog').style.display = 'none';
+  $('bar').style.width = '0';
+  window.scrollTo({top:0, behavior:'smooth'});
+};
+</script>
+</body>
+</html>
