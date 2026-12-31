@@ -12,6 +12,8 @@
 
 首页分类在 `assets/catalog.js`；软件/游戏卡片在 `assets/projects.js`。目录页还保留静态入口，新增项目时同时更新相关目录页；工具目录目前直接维护 `tools/index.html`。
 
+`laoli/` 为仅通过链接访问的元旦小游戏，按站主要求不在首页或目录展示。仅保留使用中的小尺寸贴图。
+
 优先沿用已有相对路径、共享样式与原生 HTML/CSS/JavaScript。保留既有页面 URL、浏览器存储键、`CNAME` 和 `.nojekyll`；普通内容修改无需更改 DNS 或重新注册域名。
 
 常用入口：

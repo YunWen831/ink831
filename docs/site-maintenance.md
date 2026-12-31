@@ -29,6 +29,7 @@
 | 棱 PRISM：光色穿行 | `prism/`；规则、关卡、渲染和自测见 `prism/README.md` |
 | 回声 ECHO：声呐潜行 | `echo/`；关卡、自测见 `echo/README.md` |
 | 在学校乱逛 | `campus/` |
+| 合成大牢李 | `laoli/` 独立静态页，仅分享直链，首页和目录不加入口。物理引擎与许可在 `laoli/lib/` |
 | 地牢来信前端与 Pages 入口 | `courtyard/`；配置见 `courtyard/config.json` |
 | 地牢来信服务端与腾讯云部署 | `app-source/dungeon-mail/`；先读该目录 `README.md` 的存档与部署章节 |
 
